@@ -239,6 +239,11 @@ class PurchaseRequest extends AbstractRequest
             'customer' => $this->getCustomerReference()
         );
 
+        $metadata = $this->getMetadata();
+        if ($data['mode'] === 'payment' && $metadata) {
+            $data['payment_intent_data'] = ['metadata' => $metadata];
+        }
+
         return $data;
     }
 
